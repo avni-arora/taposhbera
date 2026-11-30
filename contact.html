@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact &amp; Book a Trial | Taposh Bera Dance Academy</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Sticky Navigation Bar -->
+    <nav id="navbar">
+        <div class="centralbox nav-flex">
+            <a href="./index.html" class="brand-name">Taposh Bera Dance Academy</a>
+            <button type="button" id="menu-toggle" class="menu-btn">Menu</button>
+            <ul id="nav-list" class="nav-links">
+                <li><a href="./index.html">Home</a></li>
+                <li><a href="./about.html">About</a></li>
+                <li><a href="./courses.html">Courses</a></li>
+                <li><a href="./contact.html" class="active-link">Contact</a></li>
+                <li><a href="./contact.html" class="nav-cta">Book Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="centralbox">
+            <p class="eyebrow">Admissions &amp; Inquiries</p>
+            <h1>Book a Trial Class or Visit Us</h1>
+            <p class="lead-text">
+                Reach out by phone, visit our Sector 45 studio, or submit your trial class inquiry below.
+            </p>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <div class="centralbox two-col-grid">
+
+                <!-- Studio Contact Details -->
+                <div class="card">
+                    <h2>Studio Address &amp; Direct Contact</h2>
+                    <p>
+                        <strong>Taposh Bera Dance Academy</strong><br>
+                        House No. 1286 (Basement), Sector 45,<br>
+                        Gurugram, Haryana
+                    </p>
+                    <p>
+                        <strong>Landmarks:</strong> Near DPS School and beside Aster Public School, Sector 45. Home tuition also available in Sector 45 and Jyoti Park.
+                    </p>
+                    <hr class="divider">
+                    <p><strong>Phone / WhatsApp:</strong> <a href="tel:+919873996585">098739 96585</a></p>
+                    <p><strong>Email:</strong> gurutaposhbera@gmail.com</p>
+                    <p>
+                        <strong>Instagram:</strong>
+                        <a href="https://www.instagram.com/taposhberadanceacadmey/" target="_blank">@taposhberadanceacadmey</a>
+                    </p>
+                    <p><strong>YouTube:</strong> Taposh Bera Dance Academy <p>
+                    <div class="cta-group">
+                        <a href="tel:+919873996585" class="btn-primary">Call Now</a>
+                        <a href="https://www.google.com/maps/search/?api=1&query=House+No.+1286+Sector+45+Gurugram" target="_blank" class="btn-secondary">Open in Google Maps</a>
+                    </div>
+                </div>
+
+                <!-- Trial Booking Form (Uses only Syllabus Form Tags) -->
+                <div class="card">
+                    <h2>Trial Class Inquiry Form</h2>
+                    <p>Enter your details below and click Submit to send an email inquiry directly from your mail app.</p>
+
+                    <form id="contact-form" action="mailto:09873996585@example.com" method="post" enctype="text/plain">
+                        <div class="form-field">
+                            <label for="student-name">Student or Parent Name *</label>
+                            <input type="text" id="student-name" name="studentName" required minlength="2" maxlength="60">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="parent-email">Your Email Address *</label>
+                            <input type="email" id="parent-email" name="email" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="student-age">Student Age (5 and above) *</label>
+                            <input type="number" id="student-age" name="age" min="5" max="90" required>
+                        </div>
+
+                        <div class="form-field">
+                            <p class="field-heading">Choose a Course *</p>
+                            <label class="radio-label">
+                                <input type="radio" name="course" value="Classical Kathak" checked> Classical Kathak (Degree / Certificate)
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="course" value="Contemporary, Folk & Bollywood"> Contemporary, Folk &amp; Bollywood
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="course" value="Vocal & Instrumental Music"> Vocal &amp; Instrumental Music
+                            </label>
+                        </div>
+
+                        <div class="form-field">
+                            <p class="field-heading">Preferred Class Format *</p>
+                            <label class="radio-label">
+                                <input type="radio" name="format" value="Offline Studio (Sector 45)" checked> Offline Studio (Sector 45)
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="format" value="Online Workshop"> Online Workshop
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="format" value="Private Home Tuition"> Private Home Tuition (Sector 45 / Jyoti Park)
+                            </label>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="preferred-day">Preferred Day or Note</label>
+                            <input type="text" id="preferred-day" name="preferredDay" maxlength="100" placeholder="e.g., Saturday morning batch">
+                        </div>
+
+                        <button type="submit" class="btn-primary">Submit Trial Inquiry</button>
+                        <p id="form-message" class="form-status"></p>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="centralbox footer-grid">
+            <div>
+                <p class="footer-title">Taposh Bera Dance Academy</p>
+                <p>House No. 1286 (Basement), Sector 45, Gurugram, Haryana (Near DPS &amp; Aster Public School)</p>
+            </div>
+            <div class="footer-links">
+                <a href="tel:+919873996585">Call: 098739 96585</a>
+                <a href="https://www.instagram.com/taposhberadanceacadmey/" target="_blank">Instagram</a>
+                <a href="./courses.html">Class Timings</a>
+                <a href="./contact.html">Book Trial</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

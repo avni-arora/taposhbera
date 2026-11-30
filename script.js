@@ -1,118 +1,54 @@
-// 1. Mobile Navigation Toggle
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
+// 1. Mobile Navigation Menu Toggle
+const menuToggle = document.getElementById("menu-toggle");
+const navList = document.getElementById("nav-list");
 
-menuToggle.addEventListener("click", () => {
-  const isOpen = navLinks.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-});
-
-navLinks.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
-  });
-});
-
-// 2. Live Open/Closed Studio Status & Today Highlight
-(function updateStudioStatus() {
-  const now = new Date();
-  const day = now.getDay(); // 0 = Sun, 2 = Tue, 4 = Thu, 6 = Sat
-  const hour = now.getHours() + now.getMinutes() / 60;
-  const badge = document.getElementById("liveStatus");
-
-  const todayRow = document.querySelector(`.hours-table tr[data-day="${day}"]`);
-  if (todayRow) {
-    todayRow.classList.add("today");
-  }
-
-  let isOpen = false;
-  if ((day === 2 || day === 4) && hour >= 15 && hour < 21) {
-    isOpen = true;
-  } else if ((day === 6 || day === 0) && hour >= 9 && hour < 18) {
-    isOpen = true;
-  }
-
-  if (badge) {
-    badge.textContent = isOpen ? "Open Now" : "Currently Closed";
-    if (isOpen) badge.classList.add("open");
-  }
-})();
-
-// 3. Gallery Category Filter
-const filterButtons = document.querySelectorAll(".filter-btn");
-const galleryItems = document.querySelectorAll(".gallery-item");
-
-filterButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    filterButtons.forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-
-    const filter = btn.dataset.filter;
-    galleryItems.forEach((item) => {
-      const match = filter === "all" || item.dataset.category === filter;
-      item.classList.toggle("hidden", !match);
+if (menuToggle && navList) {
+    menuToggle.addEventListener("click", function () {
+        navList.classList.toggle("open");
     });
-  });
-});
-
-// 4. Gallery Lightbox Preview
-const lightbox = document.getElementById("lightbox");
-const lightboxImg = document.getElementById("lightboxImg");
-const lightboxCaption = document.getElementById("lightboxCaption");
-const lightboxClose = document.getElementById("lightboxClose");
-
-galleryItems.forEach((item) => {
-  item.addEventListener("click", () => {
-    const img = item.querySelector("img");
-    const caption = item.querySelector("figcaption");
-    lightboxImg.src = img.src;
-    lightboxImg.alt = img.alt;
-    lightboxCaption.textContent = caption ? caption.textContent : "";
-    lightbox.classList.add("open");
-    lightbox.setAttribute("aria-hidden", "false");
-  });
-});
-
-function closeLightbox() {
-  lightbox.classList.remove("open");
-  lightbox.setAttribute("aria-hidden", "true");
 }
 
-lightboxClose.addEventListener("click", closeLightbox);
-lightbox.addEventListener("click", (e) => {
-  if (e.target === lightbox) closeLightbox();
-});
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && lightbox.classList.contains("open")) {
-    closeLightbox();
-  }
-});
+// 2. Gallery Category Filter on Home Page
+const filterButtons = document.querySelectorAll(".filter-btn");
+const galleryCards = document.querySelectorAll(".gallery-card");
 
-// 5. Trial Class Inquiry Form -> Pre-filled WhatsApp Message
-const trialForm = document.getElementById("trialForm");
-const formFeedback = document.getElementById("formFeedback");
+if (filterButtons.length > 0 && galleryCards.length > 0) {
+    for (let i = 0; i < filterButtons.length; i++) {
+        filterButtons[i].addEventListener("click", function (e) {
+            for (let j = 0; j < filterButtons.length; j++) {
+                filterButtons[j].classList.remove("active");
+            }
+            e.currentTarget.classList.add("active");
 
-trialForm.addEventListener("submit", (e) => {
-  e.preventDefault();
+            const selectedCategory = e.currentTarget.getAttribute("data-category");
 
-  const name = document.getElementById("studentName").value.trim();
-  const age = document.getElementById("studentAge").value;
-  const course = document.getElementById("courseSelect").value;
-  const format = document.getElementById("formatSelect").value;
-  const notes = document.getElementById("notes").value.trim();
+            for (let k = 0; k < galleryCards.length; k++) {
+                const cardCategory = galleryCards[k].getAttribute("data-category");
+                if (selectedCategory === "all" || cardCategory === selectedCategory) {
+                    galleryCards[k].classList.remove("hidden");
+                } else {
+                    galleryCards[k].classList.add("hidden");
+                }
+            }
+        });
+    }
+}
 
-  let message = `Hello Taposh Bera Dance Academy, I would like to inquire about a trial class.\n` +
-    `• Name: ${name}\n` +
-    `• Age Group: ${age}\n` +
-    `• Course: ${course}\n` +
-    `• Format: ${format}`;
+// 3. Trial Inquiry Form Check on Contact Page
+const contactForm = document.getElementById("contact-form");
+const formMessage = document.getElementById("form-message");
 
-  if (notes) {
-    message += `\n• Notes: ${notes}`;
-  }
+if (contactForm && formMessage) {
+    contactForm.addEventListener("submit", function () {
+        const nameInput = document.getElementById("student-name");
+        const ageInput = document.getElementById("student-age");
+        const studentName = nameInput.value.trim();
+        const studentAge = parseInt(ageInput.value, 10);
 
-  const whatsappUrl = `https://wa.me/919873996585?text=${encodeURIComponent(message)}`;
-  formFeedback.textContent = "Opening WhatsApp with your trial class inquiry...";
-  window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-});
+        if (studentName.length < 2 || studentAge < 5) {
+            formMessage.textContent = "Please enter a valid name and an age of 5 or above.";
+        } else {
+            formMessage.textContent = "Thank you, " + studentName + "! Opening your email client to send your inquiry.";
+        }
+    });
+}
